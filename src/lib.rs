@@ -1,3 +1,14 @@
+//! Align `pyproject.toml` dependency constraints with versions resolved by `uv`.
+//!
+//! The dependency types, matching `pyproject.toml`'s dependencies with `uv.lock`'s versions,
+//! working out what changes, and running `uv`. The binary reads and writes the files.
+//!
+//! See the [`maintenance_guide`] for how to set up a development environment.
+
+#[cfg(doc)]
+#[doc = include_str!("../docs/maintenance_guide.md")]
+pub mod maintenance_guide {}
+
 use std::{path, process::Output};
 
 use owo_colors::OwoColorize;
@@ -422,7 +433,7 @@ mod tests {
     #[test]
     fn test_validate_root_directory_not_exists() {
         let path = std::path::Path::new("non_existent_directory");
-        assert!(validate_root_directory_exists(&path).is_err());
+        assert!(validate_root_directory_exists(path).is_err());
     }
 
     #[test]
@@ -434,7 +445,7 @@ mod tests {
     #[test]
     fn test_validate_file_not_exists() {
         let path = std::path::Path::new("non_existent_file.txt");
-        assert!(validate_file_exists(&path).is_err());
+        assert!(validate_file_exists(path).is_err());
     }
 
     // uv methods
