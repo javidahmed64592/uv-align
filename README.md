@@ -147,6 +147,8 @@ Also, provide the contents of your `pyproject.toml`, the expected updated `pypro
 
 See the [integration tests](https://github.com/javidahmed64592/uv-align/actions/workflows/integration.yml) which use [these test fixtures](https://github.com/javidahmed64592/uv-align/tree/main/tests/fixtures) to understand how these three files will help reproduce the issue and aid in fixing it.
 
+To work on `uv-align` itself, see the [maintenance guide](https://github.com/javidahmed64592/uv-align/blob/main/docs/maintenance_guide.md).
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](https://github.com/javidahmed64592/uv-align/blob/main/LICENSE) file for details.
