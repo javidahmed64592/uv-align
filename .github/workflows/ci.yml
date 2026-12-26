@@ -7,42 +7,58 @@ on:
   pull_request:
 
 jobs:
-  validate:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v1
-
-      - name: Install cargo-deny
-        run: cargo install cargo-deny --locked
-
-      - name: Deny check
-        run: cargo deny check
-
-      - name: Format check
-        run: cargo fmt --check
-
-      - name: Type + compile check
-        run: cargo check --all-targets
-
-      - name: Lint code
-        run: cargo clippy --all-targets -- -D warnings
-
-      - name: Run tests
-        run: cargo test
-
-      - name: Build release
-        run: cargo build --release
-
-  maturin-develop:
+  rust-validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: javidahmed64592/actions-template-python/actions/setup/setup-uv-python@main
-      - uses: javidahmed64592/actions-template-python/actions/setup/install-python-dev@main
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-rust@main
+      - uses: javidahmed64592/actions-template-rust/actions/ci/rust-validate@main
 
-      - name: Run develop
-        run: uv run maturin develop --release
+  rust-code-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-rust@main
+      - uses: javidahmed64592/actions-template-rust/actions/ci/rust-code-check@main
+
+  rust-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-rust@main
+      - uses: javidahmed64592/actions-template-rust/actions/ci/rust-tests@main
+
+  rust-security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-rust@main
+      - uses: javidahmed64592/actions-template-rust/actions/ci/rust-security-check@main
+
+  npm-code-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: javidahmed64592/actions-template-rust/actions/setup/check-frontend-exists@main
+        id: check-frontend-exists
+
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-node@main
+        if: steps.check-frontend-exists.outputs.exists == 'true'
+
+      - uses: javidahmed64592/actions-template-rust/actions/ci/npm-code-check@main
+        if: steps.check-frontend-exists.outputs.exists == 'true'
+
+  npm-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: javidahmed64592/actions-template-rust/actions/setup/check-frontend-exists@main
+        id: check-frontend-exists
+
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-node@main
+        if: steps.check-frontend-exists.outputs.exists == 'true'
+
+      - uses: javidahmed64592/actions-template-rust/actions/ci/npm-tests@main
+        if: steps.check-frontend-exists.outputs.exists == 'true'
